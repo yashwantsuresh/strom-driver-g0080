@@ -1,1 +1,1 @@
-{"name":"strom-driver-g0080","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node tools/serve.mjs","test":"node --test test/*.test.js"}}
+{"name":"strom-driver-g0080","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node tools/serve.mjs","build":"node tools/build.mjs","test":"node --test test/*.test.js"}}
