@@ -1,4 +1,4 @@
-import {clamp,angleDiff,lerp} from './math.js';
+import {clamp} from './math.js';
 export class Car {
   constructor(track){Object.assign(this,track.at(.01));this.vx=0;this.vy=0;this.speed=0;this.health=100;this.nitro=65;this.invuln=0;this.slow=0;this.drifting=false;this.boosting=false;this.offroad=false;this.wrong=false;this.collisions=0;this.hitCount=0;}
   damage(amount){if(this.invuln>0)return false;this.health=clamp(this.health-amount,0,100);this.invuln=1.35;this.slow=.8;this.vx*=.48;this.vy*=.48;this.hitCount++;return true;}
@@ -31,8 +31,9 @@ export class Car {
       const ratio=(half+19)/after.dist;this.x=after.x+(this.x-after.x)*ratio;this.y=after.y+(this.y-after.y)*ratio;
       if(Math.abs(forward)>50&&this.damage(7)){this.collisions++;collision=true;}this.vx*=.5;this.vy*=.5;
     }
-    this.speed=Math.hypot(this.vx,this.vy);this.wrong=Math.abs(angleDiff(this.angle,after.angle))>Math.PI*.65&&this.speed>32&&forward>0;
+    this.speed=Math.hypot(this.vx,this.vy);this.wrong=this.speed>32&&(this.vx*Math.cos(after.angle)+this.vy*Math.sin(after.angle))< -this.speed*.45;
     this.gear=forward< -4?'R':this.speed<5?'N':String(clamp(Math.ceil(this.speed/48),1,6));
     return {collision,near:after,slip:Math.abs(slip),puddle};
   }
 }
+
